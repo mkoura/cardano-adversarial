@@ -1,0 +1,93 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cardano-adversarial"
+version = "0.1.0"
+description = "Adversarial/fuzz testing library for cardano-node"
+requires-python = ">=3.12"
+dependencies = [
+    "cardano-clusterlib (>=0.10.0,<0.11.0)",
+    "cbor2>=5.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+]
+docs = [
+    "sphinx>=7.0",
+    "furo>=2024.1",
+    "sphinx-autodoc-typehints>=1.25",
+]
+lint = [
+    "ruff>=0.4",
+    "mypy>=1.10",
+    "pre-commit>=3.7",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["cardano_adversarial*"]
+
+# ---------------------------------------------------------------------------
+# pytest
+# ---------------------------------------------------------------------------
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+# ---------------------------------------------------------------------------
+# ruff
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+    "ANN", "ARG", "B", "C4", "C90", "D", "DTZ", "E",
+    "EM", "F", "FURB", "I001", "ISC", "N", "PERF", "PIE",
+    "PL", "PLE", "PLR", "PLW", "PT", "PTH", "Q",
+    "RET", "RSE", "RUF", "SIM", "TRY", "UP", "W", "YTT",
+]
+ignore = [
+    "ANN401",   # Any is sometimes needed for CBOR
+    "B905",     # zip without strict=
+    "D10",      # missing docstring (prefix covers D100-D107)
+    "D203",     # one-blank-line-before-class (conflicts with D211)
+    "D212",     # multi-line-summary-first-line (conflicts with D213)
+    "D213",     # multi-line-summary-second-line
+    "ISC001",   # conflicts with ruff formatter
+    "PLR0912",  # too many branches
+    "PLR0913",  # too many arguments
+    "PLR0915",  # too many statements
+    "PLR2004",  # magic value comparison
+    "PT001",    # pytest.fixture() style
+    "PTH123",   # open() → Path.open() (mixed in this codebase)
+    "RET504",   # unnecessary assignment before return
+    "TRY002",   # raise Exception (used in stub generators)
+    "TRY301",   # raise in try
+    "UP006",    # use list instead of List (py3.9+)
+    "UP007",    # use X | Y instead of Optional[X]
+    "UP035",    # deprecated imports
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*.py" = ["ANN", "D"]
+
+[tool.ruff.lint.isort]
+force-single-line = true
+
+# ---------------------------------------------------------------------------
+# mypy
+# ---------------------------------------------------------------------------
+
+[tool.mypy]
+python_version = "3.12"
+show_error_context = true
+verbosity = 0
+ignore_missing_imports = true
+follow_imports = "normal"

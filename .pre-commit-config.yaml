@@ -1,0 +1,38 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: trailing-whitespace
+    language_version: python3
+    exclude_types: [html]
+  - id: end-of-file-fixer
+    language_version: python3
+    exclude_types: [html]
+  - id: check-yaml
+    language_version: python3
+  - id: debug-statements
+    language_version: python3
+
+- repo: https://github.com/charliermarsh/ruff-pre-commit
+  rev: v0.14.8
+  hooks:
+    - id: ruff-check
+      args: [ --fix ]
+    - id: ruff-format
+
+- repo: https://github.com/rstcheck/rstcheck
+  rev: v6.2.5
+  hooks:
+  - id: rstcheck
+    additional_dependencies: [sphinx, toml]
+    args: [--report-level=warning]
+
+- repo: local
+  hooks:
+  - id: mypy
+    name: mypy
+    entry: .venv/bin/mypy
+    language: system
+    types: [python]
+    pass_filenames: false
+    args: [cardano_adversarial/]
