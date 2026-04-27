@@ -17,15 +17,7 @@ across every certificate type and transaction field.
 Requires Python 3.12+. Always use the project venv.
 
 ```bash
-python3 -m venv .venv
-.venv/bin/pip install -e ".[dev]"
-```
-
-Optional extras:
-
-```bash
-.venv/bin/pip install -e ".[docs]"   # Sphinx documentation
-.venv/bin/pip install -e ".[lint]"   # ruff + mypy + pre-commit
+make install
 ```
 
 ## Running tests
